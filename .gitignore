@@ -1,0 +1,23 @@
+# Local demo / runtime data
+.local-data/
+*.db-wal
+*.db-shm
+
+# Real environment configs (keep *.example.toml tracked)
+config/server.toml
+config/users.toml
+
+# Python
+**/__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Node / Vite build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+# requirements.txt의 패키지가 함께 끌어오는 하위 패키지의 버전(개발 PC에서 시험한 그대로).
+# 반입 준비 PC에서 휠을 받을 때 `-c constraints.txt`로 넘겨 맥과 같은 버전을 받는다.
+# colorama는 Windows에서만 필요해 맥에 없으므로 여기 적지 않는다(반입 준비 PC가 받은 버전을 wheels-list.txt로 남긴다).
+annotated-doc==0.0.6
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+greenlet==3.5.6
+h11==0.16.0
+idna==3.20
+Mako==1.4.3
+MarkupSafe==3.0.4
+pydantic==2.14.3
+pydantic_core==2.50.4
+starlette==1.10.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0

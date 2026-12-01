@@ -1,0 +1,11 @@
+# 상대 경로는 데이터 폴더 기준입니다.
+host = "0.0.0.0"
+port = 8000
+database = "app.db"
+uploads = "uploads"
+# 임시 기본값 10 MiB. 운영 환경에서 결정 후 조정합니다.
+upload_max_bytes = 10485760
+backups = "backups"
+backup_retention_days = 30
+disk_warning_bytes = 1073741824
+environment = "development"
