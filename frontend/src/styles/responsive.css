@@ -1,0 +1,71 @@
+/* ── 반응형 ── */
+@media (max-width: 48em) {
+  :root {
+    --create-gap: 0px;
+  }
+  .topnav-search {
+    width: 140px;
+  }
+  .topnav-search:focus-within {
+    width: 200px;
+  }
+  .topnav-hide-sm {
+    display: none !important;
+  }
+  .page {
+    padding: 16px;
+  }
+  .sidebar-wrap {
+    position: fixed;
+    top: 56px;
+    bottom: 0;
+    left: 0;
+    z-index: 200;
+  }
+  .sidebar-wrap[data-mobile-hidden] {
+    display: none;
+  }
+  .sidebar {
+    box-shadow: var(--tracker-overlay-shadow);
+  }
+  .board-column,
+  .board-column-head {
+    flex-basis: 240px;
+    width: 240px;
+  }
+}
+@media (min-width: 48.01em) {
+  .topnav-show-sm {
+    display: none !important;
+  }
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.field-select:not(:hover):not(:focus-within) .mantine-Input-section[data-position='right'] {
+  opacity: 0;
+}
+.mantine-Button-root {
+  text-decoration: none !important;
+}
+
+/* 적용 중인 필터 칩: 옅은 파랑 면 + 파랑 글자 */
+.filter-button[data-active] .mantine-Button-root,
+.filter-button[data-active] .mantine-ActionIcon-root {
+  background: var(--tracker-selected);
+  color: var(--tracker-selected-text);
+}
+.filter-button[data-active] .mantine-Button-root:hover,
+.filter-button[data-active] .mantine-ActionIcon-root:hover {
+  background: var(--tracker-pressed);
+}
+/* 아바타 글자: 어두운 테마에서도 읽히게 */
+[data-mantine-color-scheme='dark'] .tracker-avatar .mantine-Avatar-placeholder,
+[data-mantine-color-scheme='dark'] .tracker-avatar span {
+  color: var(--mantine-color-text) !important;
+}

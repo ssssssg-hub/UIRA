@@ -1,0 +1,327 @@
+/* ── 상단 내비게이션 ── */
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--tracker-border);
+  background: var(--mantine-color-body);
+}
+.topnav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  margin-right: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--mantine-color-text);
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.topnav-logo {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--mantine-color-blue-6);
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+}
+.topnav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--tracker-text-subtle);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color var(--tracker-ease),
+    color var(--tracker-ease);
+}
+.topnav-item:hover {
+  background: var(--tracker-hover);
+  color: var(--mantine-color-text);
+}
+.topnav-item[data-active]::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: -12px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--mantine-color-blue-6);
+}
+.topnav-item[data-active] {
+  color: var(--tracker-selected-text);
+}
+.topnav-spacer {
+  flex: 1;
+}
+.topnav-search {
+  width: 220px;
+  transition: width 150ms;
+}
+.topnav-search .mantine-Input-input:not(:focus) {
+  background: var(--tracker-surface);
+  border-color: transparent;
+}
+.topnav-search:focus-within {
+  width: 360px;
+}
+.topnav-badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--mantine-color-red-6);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* ── 본문 배치 ── */
+.app-body {
+  display: flex;
+  height: calc(100vh - 56px);
+}
+.app-main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+.page {
+  padding: 24px 32px 72px;
+  max-width: 1600px;
+} /* 아래 72px: 왼쪽 아래 "사용법" 버튼에 마지막 내용이 가리지 않게 */
+.page-narrow {
+  max-width: 960px;
+}
+.breadcrumbs {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--mantine-color-dimmed);
+  margin-bottom: 4px;
+}
+.breadcrumbs button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--mantine-color-dimmed);
+  font: inherit;
+  cursor: pointer;
+}
+.breadcrumbs button:hover {
+  text-decoration: underline;
+  color: var(--mantine-color-text);
+}
+.page-title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 650;
+  margin: 0 0 16px;
+  color: var(--mantine-color-text);
+}
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--mantine-color-text);
+}
+.subtle {
+  color: var(--tracker-text-subtle);
+}
+
+/* ── 프로젝트 사이드바 ── */
+.sidebar {
+  flex: 0 0 240px;
+  width: 240px;
+  border-right: 1px solid var(--tracker-border);
+  background: var(--tracker-surface);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  transition:
+    flex-basis 150ms,
+    width 150ms;
+}
+.sidebar[data-collapsed] {
+  flex-basis: 20px;
+  width: 20px;
+  overflow: visible;
+}
+.sidebar[data-collapsed] .sidebar-content {
+  display: none;
+}
+.sidebar-wrap {
+  position: relative;
+  display: flex;
+}
+.sidebar-toggle {
+  position: absolute;
+  top: 24px;
+  right: -12px;
+  z-index: 5;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--mantine-color-body);
+  color: var(--tracker-text-subtle);
+  box-shadow: var(--tracker-card-shadow);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.sidebar-wrap:hover .sidebar-toggle,
+.sidebar[data-collapsed] + .sidebar-toggle,
+.sidebar-toggle:focus-visible {
+  opacity: 1;
+}
+.sidebar-content {
+  padding: 16px 8px;
+}
+.sidebar-project {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  margin-bottom: 16px;
+}
+.sidebar-heading {
+  padding: 0 8px;
+  margin: 16px 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tracker-text-subtle);
+  letter-spacing: 0.02em;
+}
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--tracker-text-subtle);
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--tracker-ease),
+    color var(--tracker-ease);
+}
+.nav-item:hover {
+  background: var(--tracker-hover);
+  color: var(--mantine-color-text);
+}
+.nav-item[data-active] {
+  background: var(--tracker-selected);
+  color: var(--tracker-selected-text);
+}
+.nav-item[data-active]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--mantine-color-blue-6);
+}
+
+/* ── 툴바(검색·필터) ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.toolbar-search {
+  width: 168px;
+  transition: width 150ms;
+}
+.toolbar-search:focus-within {
+  width: 240px;
+}
+.filter-button-target {
+  font-weight: 500;
+}
+.filter-button-text {
+  display: inline-block;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.filter-button-text b {
+  font-weight: 600;
+}
+.filter-button[data-active] .filter-button-target {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.filter-button-clear {
+  height: 2rem;
+  min-height: 2rem;
+  width: 1.75rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-left: 1px;
+}
+.avatar-filter {
+  display: inline-flex;
+  align-items: center;
+}
+.avatar-filter button {
+  border: 2px solid var(--mantine-color-body);
+  border-radius: 50%;
+  padding: 0;
+  margin-left: -4px;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+.avatar-filter button:first-child {
+  margin-left: 0;
+}
+.avatar-filter button[data-active] {
+  border-color: var(--mantine-color-blue-6);
+  z-index: 1;
+}
+.avatar-filter button {
+  transition: transform var(--tracker-ease);
+}
+.avatar-filter button:hover {
+  transform: translateY(-2px);
+}

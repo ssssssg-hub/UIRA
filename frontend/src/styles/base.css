@@ -1,0 +1,76 @@
+/* 공통 바탕: 글꼴·입력란 등. 색은 theme.js의 Mantine 색 단계와 --tracker-* 변수만 쓴다. */
+body {
+  font-variant-numeric: tabular-nums;
+  background: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1,
+h2,
+h3,
+.page-title,
+.section-title,
+.issue-summary,
+.mantine-Modal-title {
+  letter-spacing: -0.01em;
+}
+:root {
+  --tracker-ease: 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+.mantine-Input-wrapper.mantine-Input-wrapper {
+  --input-height-sm: 2rem;
+}
+.mantine-Button-root.mantine-Button-root {
+  --button-height-sm: 2rem;
+  --button-height-xs: 1.75rem;
+}
+.mantine-Button-root,
+.mantine-ActionIcon-root {
+  transition:
+    background-color var(--tracker-ease),
+    color var(--tracker-ease),
+    box-shadow var(--tracker-ease);
+}
+:focus-visible {
+  outline-color: var(--tracker-focus);
+}
+a {
+  color: var(--tracker-link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* 입력란: 흰 바탕에 옅은 테두리 하나. 올리면 테두리가 조금 진해지고, 포커스하면 파란 테두리 */
+.mantine-Input-input {
+  background: var(--mantine-color-body);
+  border: 1px solid var(--tracker-input-border);
+  transition:
+    border-color var(--tracker-ease),
+    box-shadow var(--tracker-ease);
+}
+.mantine-Input-input:hover:not(:focus):not([data-disabled]) {
+  border-color: var(--tracker-input-border-hover);
+}
+.mantine-Input-input:focus,
+.mantine-Input-input:focus-within {
+  border-color: var(--tracker-focus);
+  box-shadow: 0 0 0 1px var(--tracker-focus);
+}
+.mantine-Input-input::placeholder {
+  color: var(--mantine-color-dimmed);
+}
+.mantine-InputWrapper-label {
+  color: var(--tracker-text-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* 내용 길이에 맞춰 높이가 늘어나는 입력란(요약·설명). 너비는 각 칸이 100%로 고정한다.
+   field-sizing을 지원하지 않는 브라우저에서는 AutoTextarea가 높이를 직접 잰다. */
+.auto-textarea {
+  field-sizing: content;
+}

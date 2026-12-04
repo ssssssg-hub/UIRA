@@ -1,0 +1,90 @@
+/* ── 상태 배지(로젠지) ── */
+.lozenge {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--tracker-loz-todo-bg);
+  color: var(--tracker-loz-todo-text);
+  vertical-align: middle;
+}
+.lozenge[data-bold] {
+  font-weight: 700;
+}
+.lozenge[data-tone='progress'] {
+  background: var(--tracker-loz-progress-bg);
+  color: var(--tracker-loz-progress-text);
+}
+.lozenge[data-tone='done'] {
+  background: var(--tracker-loz-done-bg);
+  color: var(--tracker-loz-done-text);
+}
+.lozenge[data-tone='epic'] {
+  background: var(--tracker-loz-epic-bg);
+  color: var(--tracker-loz-epic-text);
+  text-transform: none;
+}
+.lozenge[data-tone='label'] {
+  background: transparent;
+  color: var(--tracker-text-subtle);
+  text-transform: none;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--tracker-border);
+}
+/* 라벨 색상(프로젝트 설정에서 고름): 회색은 기본 모양, 파랑·녹색은 글자와 테두리에 색을 입힌다 */
+.lozenge[data-tone='label'][data-color='blue'] {
+  color: var(--tracker-loz-progress-text);
+  box-shadow: inset 0 0 0 1px var(--tracker-loz-progress-bg);
+}
+.lozenge[data-tone='label'][data-color='green'] {
+  color: var(--tracker-loz-done-text);
+  box-shadow: inset 0 0 0 1px var(--tracker-loz-done-bg);
+}
+.type-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+.due-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  font-size: 12px;
+  color: var(--mantine-color-dimmed);
+  white-space: nowrap;
+}
+.due-chip[data-overdue] {
+  color: var(--tracker-danger);
+  font-weight: 600;
+}
+.issue-key {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mantine-color-dimmed);
+  white-space: nowrap;
+}
+.avatar-empty {
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--tracker-border);
+}
+.tracker-avatar .mantine-Avatar-placeholder {
+  font-weight: 600;
+}
+.issue-key[data-done] {
+  text-decoration: line-through;
+}

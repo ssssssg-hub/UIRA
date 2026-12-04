@@ -1,0 +1,95 @@
+/* ── 내 업무·프로젝트 목록 ── */
+.project-cards {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 4px 12px;
+}
+.project-card {
+  flex: 0 0 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--tracker-card);
+  box-shadow: var(--tracker-card-shadow);
+  border: 0;
+  transition: box-shadow var(--tracker-ease);
+  text-align: left;
+  color: var(--mantine-color-text);
+  font: inherit;
+  cursor: pointer;
+}
+.project-card:hover {
+  box-shadow: var(--tracker-card-shadow-hover);
+}
+.work-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--mantine-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.work-row:hover {
+  background: var(--tracker-hover);
+}
+.work-row .title {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.work-group-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tracker-text-subtle);
+  margin: 16px 12px 4px;
+}
+
+/* ── 알림·검색 팝오버 ── */
+.popover-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 10px 16px;
+  border: 0;
+  background: none;
+  color: var(--mantine-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.popover-row:hover,
+.popover-row[data-active] {
+  background: var(--tracker-hover);
+}
+.popover-row[data-unread] {
+  background: var(--tracker-selected);
+}
+.popover-row[data-unread]:hover {
+  background: var(--tracker-pressed);
+}
+.popover-heading {
+  padding: 8px 16px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tracker-text-subtle);
+  text-transform: uppercase;
+}
+.unread-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--mantine-color-blue-6);
+}
