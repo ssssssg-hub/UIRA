@@ -1,0 +1,138 @@
+/* ── 사용법 안내(말풍선 투어) ── */
+.tour-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+.tour-blocker {
+  position: absolute;
+  inset: 0;
+}
+.tour-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 30, 66, 0.45);
+}
+.tour-spot {
+  position: fixed;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 9999px rgba(9, 30, 66, 0.45),
+    0 0 0 2px var(--tracker-focus);
+  pointer-events: none;
+  transition:
+    top 200ms ease,
+    left 200ms ease,
+    width 200ms ease,
+    height 200ms ease;
+}
+.tour-bubble {
+  position: fixed;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  box-shadow: var(--tracker-overlay-shadow);
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease,
+    top 200ms ease,
+    left 200ms ease;
+}
+.tour-bubble[data-ready] {
+  opacity: 1;
+  transform: none;
+}
+.tour-arrow {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--mantine-color-body);
+  transform: rotate(45deg);
+}
+.tour-body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--tracker-text-subtle);
+}
+.tour-body b {
+  color: var(--mantine-color-text);
+}
+.tour-progress {
+  display: flex;
+  gap: 4px;
+  margin-top: 14px;
+}
+.tour-progress span {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tracker-border);
+}
+.tour-progress span[data-done],
+.tour-progress span[data-active] {
+  background: var(--mantine-color-blue-6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-spot,
+  .tour-bubble {
+    transition: none;
+  }
+}
+
+/* 왼쪽 맨 아래 "사용법" 버튼 */
+/* 왼쪽 아래 버튼 묶음: 사용법, 시뮬레이션 */
+.corner-actions {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 150;
+  display: flex;
+  gap: 8px;
+}
+.help-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 6px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--mantine-color-body);
+  color: var(--tracker-text-subtle);
+  box-shadow: var(--tracker-card-shadow-hover);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    box-shadow var(--tracker-ease),
+    color var(--tracker-ease);
+}
+.help-fab:hover {
+  color: var(--mantine-color-text);
+  box-shadow: var(--tracker-overlay-shadow);
+}
+.help-fab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--tracker-selected);
+  color: var(--tracker-selected-text);
+  font-weight: 700;
+}
+
+/* 시뮬레이션 버튼: 들어가기는 보라색 점, 시뮬레이션 중에는 보라색 바탕(끝내기) */
+.help-fab[data-simulation] .help-fab-icon {
+  background: var(--tracker-loz-epic-bg);
+  color: var(--tracker-loz-epic-text);
+}
+.help-fab[data-simulation='on'] {
+  background: var(--tracker-loz-epic-bg);
+  color: var(--tracker-loz-epic-text);
+}
